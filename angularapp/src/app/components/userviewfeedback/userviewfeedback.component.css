@@ -1,0 +1,197 @@
+/* Import a modern font for better typography */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+/* --- Global & Background Styles --- */
+/* A clean gradient background for the entire page */
+.timepass{
+  background-image: url(https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+  background-size: cover;
+}
+.view-feedback {
+  padding-top: 500px;
+  background-image: url(https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+  background-size: cover;
+ font-family: 'Poppins', sans-serif;
+
+ padding: 2rem 1rem;
+ min-height: 100vh;
+ box-sizing: border-box;
+}
+/* We won't use the old animation wrappers */
+.page-bg, .animation-wrapper {
+  background-image: url(https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+  background-size: cover;
+}
+/* --- Main Content Container --- */
+.container {
+  padding-top: 200px;
+ max-width: 1000px;
+ margin: 0 auto;
+ padding: 2rem 2.5rem;
+ background-color: #ffffff;
+ border-radius: 15px;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+ animation: fadeIn 0.5s ease-in-out;
+}
+/* --- Heading --- */
+h1 {
+ text-align: center;
+ color: #333;
+ margin-bottom: 2rem;
+ font-weight: 600;
+ font-size: 2.2rem;
+}
+/* --- Feedback Table Styling --- */
+.feed-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin-top: 1rem;
+}
+.feed-table thead {
+ background-color: #f8f9fa;
+}
+.feed-table th,
+.feed-table td {
+ padding: 1rem;
+ text-align: left;
+ border-bottom: 1px solid #dee2e6;
+}
+.feed-table th {
+ color: #495057;
+ font-weight: 600;
+ text-transform: uppercase;
+ font-size: 0.85rem;
+}
+.feed-table tbody tr:hover {
+ background-color: #f1f3f5;
+}
+/* --- Action Button Styling --- */
+.btn {
+ padding: 0.5rem 1rem;
+ border: none;
+ border-radius: 6px;
+ font-size: 0.9rem;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.3s ease;
+}
+.btn-danger {
+ background-color: #e74c3c;
+ color: white;
+}
+.btn-danger:hover {
+ background-color: #c0392b;
+ transform: translateY(-2px);
+ box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+.btn-secondary {
+ background-color: #6c757d;
+ color: white;
+}
+.btn-secondary:hover {
+ background-color: #5a6268;
+}
+/* --- Error/No Data Message --- */
+.error-message {
+ text-align: center;
+ padding: 2rem;
+ background-color: #f8f9fa;
+ border-radius: 8px;
+ color: #6c757d;
+ font-style: italic;
+}
+/* --- Modal Styles --- */
+.modal {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background-color: rgba(0, 0, 0, 0.6);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 1000;
+ animation: fadeIn 0.3s;
+}
+.modal-content {
+ background: white;
+ padding: 2.5rem;
+ border-radius: 12px;
+ text-align: center;
+ box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+ width: 90%;
+ max-width: 450px;
+ animation: zoomIn 0.3s;
+}
+.modal-content h2 {
+ margin-top: 0;
+ margin-bottom: 1rem;
+ color: #333;
+}
+.modal-content p {
+ margin-bottom: 2rem;
+ color: #555;
+}
+.button-container {
+ display: flex;
+ justify-content: center;
+ gap: 1rem;
+}
+/* --- Animations --- */
+@keyframes fadeIn {
+ from { opacity: 0; }
+ to { opacity: 1; }
+}
+@keyframes zoomIn {
+ from { transform: scale(0.9); opacity: 0; }
+ to { transform: scale(1); opacity: 1; }
+}
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 768px) {
+ .container {
+   padding: 1.5rem;
+ }
+ h1 {
+   font-size: 1.8rem;
+ }
+ /* Hide the table header */
+ .feed-table thead {
+   display: none;
+ }
+ /* Transform table rows into cards */
+ .feed-table, .feed-table tbody, .feed-table tr, .feed-table td {
+   display: block;
+   width: 100%;
+ }
+ .feed-table tr {
+   margin-bottom: 1rem;
+   border: 1px solid #dee2e6;
+   border-radius: 8px;
+   padding: 1rem;
+ }
+ .feed-table td {
+   padding: 0.5rem 0;
+   border: none;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   text-align: right; /* Align cell content to the right */
+ }
+ /* Add labels before each data cell */
+ .feed-table td::before {
+   content: attr(data-label);
+   font-weight: 600;
+   margin-right: 1rem;
+   text-align: left; /* Align label to the left */
+   color: #333;
+ }
+ /* Center the delete button in its cell */
+ .feed-table td:last-child {
+   justify-content: center;
+   padding-top: 1rem;
+ }
+ .feed-table td:last-child::before {
+   display: none; /* Hide label for action button */
+ }
+}
+

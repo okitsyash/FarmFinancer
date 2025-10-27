@@ -1,0 +1,19 @@
+# backend
+
+dotnetapp/Migrations/
+karma/
+nunit/
+
+# forntEnd
+angularapp/src/environments/environment.ts
+angularapp/node_modules/
+angularapp/e2e
+angularapp/karma.conf.js
+angularapp/tsconfig.spec.json
+angularapp/package-lock.json
+angularapp/src/globalUrl.ts
+angularapp/.editorconfig
+angularapp/src/test.ts
+angularapp/.browserslistrc
+angularapp/src/environments
+angularapp/src/environments/environment.ts

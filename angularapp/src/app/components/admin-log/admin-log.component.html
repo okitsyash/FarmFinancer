@@ -1,0 +1,65 @@
+<div class="log-container">
+  <h1>Admin Activity Log</h1>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="feedback-message">
+    <p>Loading logs...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- Data Display State -->
+  <div *ngIf="!isLoading && !errorMessage">
+    <div class="controls">
+      <input 
+        type="text" 
+        class="search-input"
+        placeholder="Search logs..."
+        (input)="onFilter($event)">
+    </div>
+
+    <div class="table-responsive">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th (click)="onSort('userId')" [class.active-sort]="sortColumn === 'userId'">
+              User ID <i class="sort-icon" [ngClass]="{'icon-asc': sortDirection === 'asc' && sortColumn === 'userId', 'icon-desc': sortDirection === 'desc' && sortColumn === 'userId'}"></i>
+            </th>
+            <th (click)="onSort('username')" [class.active-sort]="sortColumn === 'username'">
+              User Name <i class="sort-icon" [ngClass]="{'icon-asc': sortDirection === 'asc' && sortColumn === 'username', 'icon-desc': sortDirection === 'desc' && sortColumn === 'username'}"></i>
+            </th>
+            <th (click)="onSort('email')" [class.active-sort]="sortColumn === 'email'">
+              Email <i class="sort-icon" [ngClass]="{'icon-asc': sortDirection === 'asc' && sortColumn === 'email', 'icon-desc': sortDirection === 'desc' && sortColumn === 'email'}"></i>
+            </th>
+            <th (click)="onSort('role')" [class.active-sort]="sortColumn === 'role'">
+              Role <i class="sort-icon" [ngClass]="{'icon-asc': sortDirection === 'asc' && sortColumn === 'role', 'icon-desc': sortDirection === 'desc' && sortColumn === 'role'}"></i>
+            </th>
+            <th (click)="onSort('action')" [class.active-sort]="sortColumn === 'action'">
+              Action <i class="sort-icon" [ngClass]="{'icon-asc': sortDirection === 'asc' && sortColumn === 'action', 'icon-desc': sortDirection === 'desc' && sortColumn === 'action'}"></i>
+            </th>
+            <th (click)="onSort('timestamp')" [class.active-sort]="sortColumn === 'timestamp'">
+              Timestamp <i class="sort-icon" [ngClass]="{'icon-asc': sortDirection === 'asc' && sortColumn === 'timestamp', 'icon-desc': sortDirection === 'desc' && sortColumn === 'timestamp'}"></i>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of displayedLogs">
+            <td>{{ log.userId }}</td>
+            <td>{{ log.username }}</td>
+            <td>{{ log.email }}</td>
+            <td>{{ log.role }}</td>
+            <td>{{ log.action }}</td>
+            <td>{{ log.timestamp | date:'medium' }}</td>
+          </tr>
+          <!-- No Results Message -->
+          <tr *ngIf="displayedLogs.length === 0">
+            <td colspan="6" class="no-results">No logs found matching your criteria.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

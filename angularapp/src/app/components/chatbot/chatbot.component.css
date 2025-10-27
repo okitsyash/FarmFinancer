@@ -1,0 +1,347 @@
+/* chatbot.component.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+:host {
+
+  font-family: 'Poppins', sans-serif;
+
+}
+
+/* Main container with slide-in animation */
+
+.chatbot-container {
+
+  width: 300px;
+
+  max-height: 500px;
+
+  position: fixed;
+
+  bottom: 80px;
+
+  right: 20px;
+
+  background-color: #ffffff;
+
+  border-radius: 15px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+
+  flex-direction: column;
+
+  overflow: hidden;
+
+  animation: slide-in 0.5s ease-out forwards;
+
+  z-index: 1000;
+
+}
+
+@keyframes slide-in {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+/* Header */
+
+.chat-header {
+
+  background: linear-gradient(90deg, rgb(152, 216, 120),rgb(66, 195, 72));
+
+  color: white;
+
+  padding: 15px 20px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  border-top-left-radius: 15px;
+
+  border-top-right-radius: 15px;
+
+}
+
+.header-title {
+
+  display: flex;
+
+  align-items: center;
+
+  font-weight: 500;
+
+  font-size: 1.1rem;
+
+}
+
+.robot-icon {
+
+  font-size: 1.5rem;
+
+  margin-right: 10px;
+
+  animation: wave 2s infinite;
+
+}
+
+@keyframes wave {
+
+  0%, 60%, 100% { transform: rotate(0deg); }
+
+  10%, 30% { transform: rotate(14deg); }
+
+  20%, 40% { transform: rotate(-8deg); }
+
+}
+
+
+.close-btn {
+
+  background: none;
+
+  border: none;
+
+  color: white;
+
+  font-size: 1.2rem;
+
+  cursor: pointer;
+
+  transition: transform 0.2s;
+
+}
+
+.close-btn:hover {
+
+  transform: scale(1.2);
+
+}
+
+/* Chat window where messages appear */
+
+.chat-window {
+
+  flex-grow: 1;
+
+  padding: 20px;
+
+  overflow-y: auto;
+
+  height: 350px;
+
+  background-color: #f9f9f9;
+
+}
+
+/* Message styling with animation */
+
+.message {
+
+  padding: 10px 15px;
+
+  border-radius: 20px;
+
+  margin-bottom: 10px;
+
+  max-width: 80%;
+
+  line-height: 1.4;
+
+  animation: message-fade-in 0.4s ease-out;
+
+}
+
+@keyframes message-fade-in {
+
+  from { opacity: 0; transform: translateY(10px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.message.user {
+
+  background-color: #007bff;
+
+  color: white;
+
+  border-bottom-right-radius: 5px;
+
+  align-self: flex-end;
+
+  margin-left: auto; /* Pushes to the right */
+
+}
+
+.message.bot {
+
+  background-color: #e9ecef;
+
+  color: #333;
+
+  border-bottom-left-radius: 5px;
+
+  align-self: flex-start;
+
+}
+
+/* Popular Questions styling */
+
+.popular-questions {
+
+  padding: 10px 20px;
+
+  border-top: 1px solid #eee;
+
+}
+
+.popular-questions p {
+
+  margin: 0 0 10px 0;
+
+  font-size: 0.9rem;
+
+  color: #555;
+
+}
+
+.question-buttons {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+}
+
+.question-buttons button {
+
+  background-color: #f1f1f1;
+
+  border: 1px solid #ddd;
+
+  border-radius: 20px;
+
+  padding: 8px 12px;
+
+  font-size: 0.85rem;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+}
+
+.question-buttons button:hover {
+
+  background-color: #007bff;
+
+  color: white;
+
+  border-color: #007bff;
+
+  transform: translateY(-2px);
+
+}
+
+/* Input area */
+
+.chat-input {
+
+  display: flex;
+
+  padding: 15px;
+
+  border-top: 1px solid #eee;
+
+  background-color: #fff;
+
+}
+
+.chat-input input {
+
+  flex-grow: 1;
+
+  border: 1px solid #ddd;
+
+  border-radius: 20px;
+
+  padding: 10px 15px;
+
+  font-size: 1rem;
+
+  outline: none;
+
+  transition: border-color 0.2s;
+
+}
+
+.chat-input input:focus {
+
+  border-color: #007bff;
+
+}
+
+.chat-input button {
+
+  background-color: #007bff;
+
+  border: none;
+
+  color: white;
+
+  border-radius: 50%;
+
+  width: 40px;
+
+  height: 40px;
+
+  margin-left: 10px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  transition: background-color 0.2s, transform 0.2s;
+
+}
+
+.chat-input button:hover {
+
+  background-color: #0056b3;
+
+  transform: scale(1.1);
+
+}
+
+.chat-input button svg {
+
+  margin-left: 2px;
+
+}
+ 

@@ -1,0 +1,228 @@
+/* Import a clean font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+/* --- CSS Variables for Easy Theming --- */
+:host {
+ --primary-color: #007bff; /* A professional blue */
+ --primary-hover-color: #0056b3;
+ --danger-color: #dc3545; /* A standard red for delete actions */
+ --danger-hover-color: #c82333;
+ --background-color: #f4f7f9; /* Light grey background */
+ --card-background: #ffffff;
+ --text-color: #333;
+ --text-light: #6c757d;
+ --header-background: #f8f9fa;
+ --border-color: #dee2e6;
+ --border-radius: 10px;
+ --box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+ --transition-speed: 0.2s ease;
+}
+/* --- Main Body and Container Styling --- */
+
+
+.image {
+ font-family: 'Poppins', sans-serif;
+ background-image: url("https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+
+ background-size: cover;       /* Makes the image cover the entire screen */
+   background-position: center;  /* Centers the image */
+   background-repeat: no-repeat;
+ padding: 2rem;
+ 
+ min-height: 100vh;
+}
+.view-loan-container {
+ background-color: var(--card-background);
+ padding: 2.5rem;
+ border-radius: var(--border-radius);
+ box-shadow: var(--box-shadow);
+ max-width: 1400px;
+ margin: 0 auto;
+ animation: fadeIn 0.8s ease-in-out;
+}
+.Loan-Details h1 {
+ font-size: 2.2rem;
+ font-weight: 700;
+ color: #264653; /* Dark blue/green from previous design for consistency */
+ margin: 0 0 1rem 0;
+}
+/* --- Search Bar --- */
+.search-container {
+ margin-bottom: 2rem;
+}
+.search-container input {
+ width: 100%;
+ max-width: 400px;
+ padding: 0.8rem 1rem;
+ border: 1px solid var(--border-color);
+ border-radius: var(--border-radius);
+ font-size: 1rem;
+ transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+.search-container input:focus {
+ outline: none;
+ border-color: var(--primary-color);
+ box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+/* --- Modern Table Styling --- */
+/* This wrapper makes the table scrollable on small screens */
+.table-wrapper {
+ overflow-x: auto;
+}
+table {
+ width: 100%;
+ border-collapse: collapse;
+ margin-bottom: 1.5rem;
+}
+th, td {
+ padding: 1rem;
+ text-align: left;
+ vertical-align: middle;
+ border-bottom: 1px solid var(--border-color);
+}
+thead th {
+ background-color: var(--header-background);
+ font-weight: 600;
+ color: var(--text-light);
+ text-transform: uppercase;
+ font-size: 0.8rem;
+ letter-spacing: 0.5px;
+}
+tbody tr {
+ transition: background-color var(--transition-speed);
+}
+tbody tr:hover {
+ background-color: #f5f5f5;
+}
+.td-right {
+ text-align: right;
+ font-family: monospace; /* Good for numbers */
+ font-size: 1rem;
+}
+/* --- Action Buttons --- */
+.button-main {
+ display: flex;
+ gap: 0.5rem;
+}
+.editButton, .deleteButton {
+ border: none;
+ padding: 0.5rem 1rem;
+ border-radius: var(--border-radius);
+ color: #fff;
+ font-weight: 600;
+ font-size: 0.9rem;
+ cursor: pointer;
+ transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+.editButton {
+ background-color: var(--primary-color);
+}
+.editButton:hover {
+ background-color: var(--primary-hover-color);
+ transform: translateY(-2px);
+}
+.deleteButton {
+ background-color: var(--danger-color);
+}
+.deleteButton:hover {
+ background-color: var(--danger-hover-color);
+ transform: translateY(-2px);
+}
+/* --- Pagination --- */
+.pagination {
+ display: flex;
+ justify-content: flex-end;
+ align-items: center;
+ gap: 1rem;
+}
+.pagination button {
+ background-color: var(--primary-color);
+ color: #fff;
+ border: none;
+ padding: 0.6rem 1.2rem;
+ border-radius: var(--border-radius);
+ cursor: pointer;
+ transition: background-color var(--transition-speed);
+}
+.pagination button:hover:not([disabled]) {
+ background-color: var(--primary-hover-color);
+}
+.pagination button:disabled {
+ background-color: #ccc;
+ cursor: not-allowed;
+ opacity: 0.7;
+}
+.pagination span {
+ font-weight: 600;
+ color: var(--text-light);
+}
+/* --- Message Display --- */
+.message {
+ text-align: center;
+ margin-top: 1.5rem;
+ padding: 1rem;
+ background-color: #e2f0ff;
+ color: #004085;
+ border: 1px solid #b8daff;
+ border-radius: var(--border-radius);
+}
+/* --- Animations --- */
+@keyframes fadeIn {
+ from {
+   opacity: 0;
+   transform: translateY(10px);
+ }
+ to {
+   opacity: 1;
+   transform: translateY(0);
+ }
+}
+/* --- Responsive Table --- */
+@media (max-width: 768px) {
+ .view-loan-container {
+     /* On smaller screens, make the table scrollable */
+     overflow-x: auto;
+ }
+}
+
+
+/* --- Loading Spinner --- */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem;
+  min-height: 300px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3; /* Light grey */
+  border-top: 5px solid #4a90e2; /* Blue */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- No Records & Message Styling --- */
+.no-records-message {
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+.message {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+  background-color: #e8f5e9; /* Light green for success */
+  color: #388e3c;
+  border: 1px solid #c8e6c9;
+}
+

@@ -1,0 +1,46 @@
+<!-- The [class.scrolled] adds a background/shadow when the user scrolls -->
+<!-- The [class.menu-open] is used for mobile menu functionality -->
+<nav class="navbar" [class.scrolled]="isScrolled" [class.menu-open]="isMenuOpen">
+  <div class="navbar-container">
+  <!-- Logo/Brand Name -->
+  <a routerLink="/userhome" class="navbar-brand">
+  <i class="fas fa-leaf"></i>
+       Farm Financer
+  </a>
+  <!-- Mobile Menu Toggle (Hamburger Button) -->
+  <button class="menu-toggle" (click)="toggleMenu()">
+  <i class="fas" [ngClass]="{'fa-bars': !isMenuOpen, 'fa-times': isMenuOpen}"></i>
+  </button>
+  <!-- Desktop & Mobile Navigation Links -->
+  <div class="navbar-menu">
+  <ul class="nav-links">
+
+  <li>
+  <a class="nav-link" routerLink="/userhome" routerLinkActive="active-link" (click)="closeMenu()">Home</a>
+  </li>
+  <li>
+  <a class="nav-link" routerLink="/userviewloan" routerLinkActive="active-link" (click)="closeMenu()">View Loans</a>
+  </li>
+  <li>
+  <a class="nav-link" routerLink="/userappliedloan" routerLinkActive="active-link" (click)="closeMenu()">Applied Loan</a>
+  </li>
+  <li>
+  <a class="nav-link" routerLink="/useraddfeedback" routerLinkActive="active-link" (click)="closeMenu()">Feedback</a>
+  </li>
+  </ul>
+  <!-- User Actions (Profile & Logout) -->
+  <ul class="nav-actions">
+  <li>
+  <a class="nav-link" routerLink="/userviewfeedback" routerLinkActive="active-link" (click)="closeMenu()">View Feedback</a>
+  </li>
+  <li>
+  <a class="nav-action-link" (click)="logout()" title="Logout">
+  <i class="fas fa-sign-out-alt"></i>
+  <span class="action-text">Logout</span>
+  </a>
+  </li>
+
+  </ul>
+  </div>
+  </div>
+  </nav>

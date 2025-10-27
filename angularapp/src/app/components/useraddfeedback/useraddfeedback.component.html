@@ -1,0 +1,33 @@
+<app-usernav></app-usernav>
+<router-outlet></router-outlet>
+
+<div class="image">
+  <div class="feedback-page-container">
+    <div class="Container">
+      <h1>Add Feedback</h1>
+      <form (ngSubmit)="onSubmit()" #feedbackForm="ngForm">
+        <!-- Feedback Input -->
+        <div class="form-group">
+          <label for="feedback">Feedback <span class="required">*</span>:</label>
+          <textarea id="feedback" name="feedback" rows="8" class="form-control" placeholder="Every feedback counts"
+            [(ngModel)]="feedback.FeedbackText" #feedbackField="ngModel" required
+            (ngModelChange)="validateWhitespace()"></textarea>
+          <div *ngIf="(isWhitespaceOnly || feedbackField.invalid) && feedbackField.touched" class="error">
+            Please enter your feedback.
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="feedbackForm.invalid || submitting || isWhitespaceOnly">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Popup for success message -->
+  <div *ngIf="isSubmitted" class="popup">
+    <div class="popup-content">
+      <p>Submitted successfully!</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div>
+</div>

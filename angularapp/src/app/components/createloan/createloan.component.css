@@ -1,0 +1,407 @@
+/* Import a clean font from Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- CSS Variables for Easy Theming --- */
+
+:host {
+
+  --primary-color: #2a9d8f; /* Modern teal/green */
+
+  --primary-hover-color: #248a7f;
+
+  --secondary-color: #264653; /* Dark blue/green */
+
+  --background-color: #f4f7f9; /* Light grey background */
+
+  --card-background: #ffffff;
+
+  --text-color: #333;
+
+  --text-light: #6c757d;
+
+  --border-color: #ced4da;
+
+  --border-focus-color: #2a9d8f;
+
+  --error-color: #e74c3c;
+
+  --success-color: #2ecc71;
+
+  --border-radius: 8px;
+
+  --box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+
+  --transition-speed: 0.3s ease;
+
+}
+
+/* --- Main Body and Container Styling --- */
+
+body {
+
+  font-family: 'Poppins', sans-serif;
+
+  background: linear-gradient(135deg, #eef7f6, #f4f7f9); /* Subtle gradient background */
+  background-image: url("https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  
+background-size: cover;       /* Makes the image cover the entire screen */
+  background-position: center;  /* Centers the image */
+  background-repeat: no-repeat;
+
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  min-height: 100vh;
+
+  padding: 2rem;
+
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+
+}
+
+.create-loan-container {
+
+  background-color: var(--card-background);
+
+  padding: 2.5rem;
+
+  border-radius: var(--border-radius);
+
+  box-shadow: var(--box-shadow);
+
+  width: 100%;
+
+  max-width: 700px;
+
+  animation: fadeIn 0.8s ease-in-out;
+
+}
+
+.create-loan-container h1 {
+
+  font-size: 2rem;
+
+  font-weight: 700;
+
+  color: var(--secondary-color);
+
+  text-align: center;
+
+  margin: 0 0 2rem 0;
+
+}
+
+/* --- Form Element Styling --- */
+
+.form-group {
+
+  margin-bottom: 1.5rem;
+
+}
+
+.form-group label {
+
+  display: block;
+
+  font-weight: 600;
+
+  margin-bottom: 0.5rem;
+
+  color: var(--secondary-color);
+
+  font-size: 0.9rem;
+
+}
+
+.form-group .required {
+
+  color: var(--error-color);
+
+  margin-left: 4px;
+
+}
+
+.form-control {
+
+  width: 100%;
+
+  padding: 0.8rem 1rem;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: var(--border-radius);
+
+  font-size: 1rem;
+
+  color: var(--text-color);
+
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+
+  box-sizing: border-box; /* Corrects box model */
+
+}
+
+.form-control::placeholder {
+
+  color: #a9a9a9;
+
+}
+
+.form-control:focus {
+
+  outline: none;
+
+  border-color: var(--border-focus-color);
+
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+
+}
+
+/* --- Validation and Message Styling --- */
+
+.error {
+
+  color: var(--error-color);
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+
+  margin-top: 0.5rem;
+
+}
+
+.form-validation-message {
+
+  text-align: center;
+
+  margin-top: 1.5rem;
+
+  font-weight: 600;
+
+}
+
+.form-validation-message .error {
+
+  color: var(--error-color);
+
+}
+
+.form-validation-message .success {
+
+  color: var(--success-color);
+
+}
+
+
+/* --- Submit Button Styling --- */
+
+button[type="submit"] {
+
+  display: block;
+
+  width: 100%;
+
+  max-width: 250px;
+
+  margin: 1rem auto 0 auto; /* Centering the button */
+
+  padding: 0.9rem 1.5rem;
+
+  border: none;
+
+  border-radius: var(--border-radius);
+
+  background-color: var(--primary-color);
+
+  color: #fff;
+
+  font-size: 1.1rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+
+}
+
+button[type="submit"]:hover {
+
+  background-color: var(--primary-hover-color);
+
+  transform: translateY(-3px);
+
+}
+
+/* --- Modal Styling --- */
+
+.modal {
+
+  position: fixed;
+
+  z-index: 1000;
+
+  left: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background-color: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+.modal-content {
+
+  background-color: var(--card-background);
+
+  padding: 2rem;
+
+  border-radius: var(--border-radius);
+
+  text-align: center;
+
+  position: relative;
+
+  width: 90%;
+
+  max-width: 400px;
+
+  animation: slideIn 0.5s ease-out;
+
+}
+
+.modal-content p {
+
+  font-size: 1.2rem;
+
+  color: var(--secondary-color);
+
+  margin: 0 0 1.5rem 0;
+
+}
+
+.close {
+
+  position: absolute;
+
+  top: 10px;
+
+  right: 15px;
+
+  font-size: 1.5rem;
+
+  font-weight: bold;
+
+  color: var(--text-light);
+
+  cursor: pointer;
+
+}
+
+.ok-button {
+
+  padding: 0.7rem 2rem;
+
+  border: none;
+
+  border-radius: var(--border-radius);
+
+  background-color: var(--primary-color);
+
+  color: #fff;
+
+  font-size: 1rem;
+
+  cursor: pointer;
+
+  transition: background-color var(--transition-speed);
+
+}
+
+.ok-button:hover {
+
+  background-color: var(--primary-hover-color);
+
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes fadeIn {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes slideIn {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(-30px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 768px) {
+
+  body {
+
+    padding: 1rem;
+
+  }
+
+  .create-loan-container {
+
+    padding: 1.5rem;
+
+  }
+
+  .create-loan-container h1 {
+
+    font-size: 1.8rem;
+
+  }
+
+}
+ 

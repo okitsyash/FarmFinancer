@@ -1,0 +1,60 @@
+<app-usernav></app-usernav>
+<main class="loan-application-page">
+<div class="create-loan-container">
+
+<h1>Loan Application Form</h1>
+<form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+<div class="form-group">
+<label for="farmLocation">Farm Location</label>
+<input class="form-control" id="farmLocation" formControlName="farmLocation" placeholder="e.g., Sangli, Maharashtra" required />
+<div *ngIf="loanForm.get('farmLocation')?.invalid && loanForm.get('farmLocation')?.touched" class="error">
+         Farm Location is required.
+</div>
+</div>
+<div class="form-group">
+<label for="farmerAddress">Full Residential Address</label>
+<input class="form-control" id="farmerAddress" formControlName="farmerAddress" placeholder="Your current address" required/>
+<div *ngIf="loanForm.get('farmerAddress')?.invalid && loanForm.get('farmerAddress')?.touched" class="error">
+         Full Address is required.
+</div>
+</div>
+<div class="form-group">
+<label for="farmSizeInAcres">Farm Size (in acres)</label>
+<input type="number" class="form-control" id="farmSizeInAcres" formControlName="farmSizeInAcres" placeholder="e.g., 10.5" required/>
+<div *ngIf="loanForm.get('farmSizeInAcres')?.invalid && loanForm.get('farmSizeInAcres')?.touched" class="error">
+         A valid farm size is required.
+</div>
+</div>
+<div class="form-group">
+<label for="farmPurpose">Purpose of Loan</label>
+<input class="form-control" id="farmPurpose" formControlName="farmPurpose" placeholder="e.g., Buying seeds, New tractor" reqj/>
+<div *ngIf="loanForm.get('farmPurpose')?.invalid && loanForm.get('farmPurpose')?.touched" class="error">
+         Loan purpose is required.
+</div>
+</div>
+<div class="form-group">
+<label for="proof">Proof Document (Aadhaar, PAN, etc.)</label>
+<input type="file" class="form-control file-input" id="proof" name="proof" (change)="onFileChange($event)" accept=".jpg, .jpeg, .png" required>
+<small class="form-text">Only .jpeg, .jpg, .png files are allowed.</small>
+</div>
+<div class="button-container">
+<button class="btn-primary" type="submit" [disabled]="loanForm.invalid">Submit Application</button>
+<button class="btn-secondary" type="button" (click)="goBack()">Back</button>
+</div>
+</form>
+<!-- Success Modal -->
+<div *ngIf="showSuccessPopup" class="modal">
+<div class="modal-content">
+<div class="modal-icon success"><i class="fas fa-check-circle"></i></div>
+<h2>Success!</h2>
+<p>Your application has been submitted successfully.</p>
+<button class="ok-button" (click)="closePopup()">OK</button>
+</div>
+</div>
+<!-- Error Message Display -->
+<div *ngIf="errorMessage" class="error-message">
+<p>{{ errorMessage }}</p>
+</div>
+</div>
+</main>
+

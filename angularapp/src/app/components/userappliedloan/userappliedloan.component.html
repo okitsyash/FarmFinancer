@@ -1,0 +1,69 @@
+
+  <app-usernav></app-usernav>
+
+
+  <div class="image">
+    <div class="view-feedback">
+      <div class="feed">
+        <h1>Applied Loans</h1>
+        <div class="underline"></div>
+  
+        <div class="search-container">
+          <label for="search"> </label>
+          <input
+            type="text"
+            id="search"
+            name="search"
+            placeholder="Search by Loan Name..."
+            (input)="searchByLoanName($event.target.value)"
+          />
+        </div>
+
+        <div *ngIf="isLoading" class="loading-container">
+          <div class="spinner"></div>
+        </div>
+
+        <table *ngIf="!isLoading">
+          <thead>
+            <tr>
+              <th>S No</th>
+              <th>Loan Name</th>
+              <th>Submission Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="filteredLoans.length === 0">
+              <td colspan="5" class="no-records">Oops! No records found</td>
+            </tr>
+            <tr *ngFor="let loan of filteredLoans; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ loanDetails[loan.loanId]?.loanType || 'N/A' }}</td>
+              <td>{{ loan.submissionDate | date: 'mediumDate' }}</td>
+              <td>
+                <span class="status" [ngClass]="{
+                  'status-pending': loan.loanStatus === 0,
+                  'status-approved': loan.loanStatus === 1,
+                  'status-rejected': loan.loanStatus === 2
+                }">
+                  {{
+                    loan.loanStatus === 0 ? 'Pending' : 
+                    loan.loanStatus === 1 ? 'Approved' : 
+                    loan.loanStatus === 2 ? 'Rejected' : 'Unknown'
+                  }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Confirmation Popup -->
+  <div *ngIf="showConfirmationPopup" class="confirmation-popup">
+    <p>Are you sure you want to delete?</p>
+    <button (click)="deleteLoan()">Yes, Delete</button>
+    <button (click)="cancelDelete()">Cancel</button>
+  </div>
+ 

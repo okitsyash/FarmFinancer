@@ -1,0 +1,233 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* --- Main Background & Layout --- */
+.image {
+  background-image: url(https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Aligns card to the top */
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background-color: #f0f4f8; /* Soft, modern background */
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+/* --- Main Content Card --- */
+.view-feedback {
+  margin-top: 80px;
+  width: 100%;
+  max-width: 900px;
+  background-color: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.feed h1 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1a253c;
+  margin: 0;
+}
+
+.underline {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #3182ce, #63b3ed);
+  margin: 10px auto 30px;
+  border-radius: 2px;
+}
+
+/* --- Search Input --- */
+.search-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 25px;
+}
+
+.search-container input {
+  width: 100%;
+  max-width: 280px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+/* --- Table Styling --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background-color: #f8fafc;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+th {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.no-records {
+  text-align: center;
+  color: #718096;
+  padding: 2.5rem;
+  font-style: italic;
+}
+
+/* --- Status Badges --- */
+.status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.status-pending {
+  background-color: #f59e0b; /* Amber */
+}
+
+.status-approved {
+  background-color: #10b981; /* Emerald */
+}
+
+.status-rejected {
+  background-color: #ef4444; /* Red */
+}
+
+/* --- Confirmation Popup --- */
+.confirmation-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  text-align: center;
+}
+
+.confirmation-popup p {
+  margin: 0 0 20px;
+  font-size: 1.1rem;
+  color: #2d3748;
+}
+
+.confirmation-popup button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 10px;
+}
+
+/* Destructive action button */
+.confirmation-popup button:first-of-type {
+  background-color: #ef4444;
+  color: white;
+}
+.confirmation-popup button:first-of-type:hover {
+  background-color: #dc2626;
+}
+
+/* Cancel button */
+.confirmation-popup button:last-of-type {
+  background-color: #e2e8f0;
+  color: #4a5568;
+}
+.confirmation-popup button:last-of-type:hover {
+  background-color: #cbd5e0;
+}
+
+/* Backdrop for the popup */
+.confirmation-popup::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(17, 24, 39, 0.6); /* Cool gray backdrop */
+  z-index: -1;
+  backdrop-filter: blur(4px); /* Smooth blur effect */
+}
+
+/* --- Loading Spinner Animation --- */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 0; /* Add some vertical space */
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e2e8f0; /* Light gray border */
+  border-top-color: #3182ce; /* Blue for the spinning part */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .view-feedback {
+    padding: 20px;
+  }
+  .search-container {
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .search-container input {
+    max-width: 100%;
+  }
+  th, td {
+    padding: 12px 8px;
+    font-size: 0.9rem;
+  }
+}
+

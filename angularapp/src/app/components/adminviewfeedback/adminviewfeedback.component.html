@@ -1,0 +1,48 @@
+<app-adminnav></app-adminnav>
+<div class="image">
+  <div class="view-feedback">
+    <h1>Feedback Details</h1>
+    <div class="underline"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>User Name</th>
+          <th>Feedback</th>
+          <th>Posted Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loading State: Skeleton Rows -->
+        <ng-container *ngIf="isLoading">
+          <!-- Create 5 placeholder rows -->
+          <tr class="skeleton-row" *ngFor="let i of [1,2,3,4,5]">
+            <td><div class="skeleton-line"></div></td>
+            <td><div class="skeleton-line"></div></td>
+            <td><div class="skeleton-line"></div></td>
+            <td><div class="skeleton-line"></div></td>
+            <td><div class="skeleton-line"></div></td>
+          </tr>
+        </ng-container>
+
+        <!-- Data State (shown when not loading) -->
+        <ng-container *ngIf="!isLoading">
+          <tr *ngFor="let feed of feedbacks; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ feed.user?.username }}</td>
+            <td>{{ feed.feedbackText }}</td>
+            <td>{{ feed.date | date: 'mediumDate' }}</td>
+            <td>
+              <button class="show-button" (click)="showMore(feed)">Show Profile</button>
+            </td>
+          </tr>
+          <!-- No Records Found State -->
+          <tr *ngIf="feedbacks.length === 0">
+            <td colspan="5" class="no-records-cell">No feedback has been submitted yet.</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

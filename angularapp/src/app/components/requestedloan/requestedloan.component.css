@@ -1,0 +1,412 @@
+/* Import a clean font from Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- CSS Variables for Easy Theming --- */
+
+:host {
+
+  --success-color: #28a745; /* Green for approve */
+
+  --success-hover-color: #218838;
+
+  --danger-color: #dc3545;  /* Red for reject */
+
+  --danger-hover-color: #c82333;
+
+  --info-color: #007bff;     /* Blue for show more */
+
+  --info-hover-color: #0056b3;
+
+  --background-color: #f4f7f9;
+
+  --card-background: #ffffff;
+
+  --text-color: #333;
+
+  --text-light: #6c757d;
+
+  --header-background: #f8f9fa;
+
+  --border-color: #dee2e6;
+
+  --border-radius: 10px;
+
+  --box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+
+  --transition-speed: 0.2s ease;
+
+}
+
+/* --- Main Body and Container Styling --- */
+
+.image {
+
+  font-family: 'Poppins', sans-serif;
+
+  background-image: url("https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+background-size: cover;       /* Makes the image cover the entire screen */
+background-position: center;  /* Centers the image */
+background-repeat: no-repeat;
+
+
+  padding: 2rem;
+
+  min-height: 100vh;
+
+}
+
+.loan-request-container {
+
+  background-color: var(--card-background);
+
+  padding: 2.5rem;
+
+  border-radius: var(--border-radius);
+
+  box-shadow: var(--box-shadow);
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  animation: fadeIn 0.8s ease-in-out;
+
+}
+
+.loan-request-container h2 {
+
+  font-size: 2rem;
+
+  font-weight: 700;
+
+  color: #264653; /* Consistent header color */
+
+  margin: 0 0 2rem 0;
+
+}
+
+/* --- Search and Filter Styling --- */
+
+.search-filter {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+
+}
+
+.search-filter input,
+
+.search-filter select {
+
+  padding: 0.7rem 1rem;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: var(--border-radius);
+
+  font-size: 1rem;
+
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+
+}
+
+.search-filter input {
+
+  min-width: 280px; /* Gives search bar a decent width */
+
+}
+
+.search-filter input:focus,
+
+.search-filter select:focus {
+
+  outline: none;
+
+  border-color: var(--info-color);
+
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+
+}
+
+.status-filter {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.5rem;
+
+}
+
+.status-filter label {
+
+  font-weight: 600;
+
+  color: var(--text-light);
+
+}
+
+/* --- Modern Table Styling --- */
+
+.table-wrapper { /* Add this class to a div wrapping the table for responsiveness */
+
+    overflow-x: auto;
+
+}
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+th, td {
+
+  padding: 1rem;
+
+  text-align: left;
+
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--border-color);
+
+}
+
+thead th {
+
+  background-color: var(--header-background);
+
+  font-weight: 600;
+
+  color: var(--text-light);
+
+  text-transform: uppercase;
+
+  font-size: 0.8rem;
+
+}
+
+tbody tr:hover {
+
+  background-color: #f5f5f5;
+
+}
+
+.no-records {
+
+  text-align: center;
+
+  color: var(--text-light);
+
+  font-style: italic;
+
+  padding: 2rem;
+
+}
+
+/* --- Action Buttons --- */
+
+td:last-child {
+
+  display: flex;
+
+  gap: 0.5rem;
+
+}
+
+.approveb, .rejectb, .showb {
+
+  border: none;
+
+  padding: 0.5rem 1rem;
+
+  border-radius: var(--border-radius);
+
+  color: #fff;
+
+  font-weight: 600;
+
+  font-size: 0.9rem;
+
+  cursor: pointer;
+
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+
+}
+
+.approveb { background-color: var(--success-color); }
+
+.rejectb { background-color: var(--danger-color); }
+
+.showb { background-color: var(--info-color); }
+
+.approveb:hover:not([disabled]) { background-color: var(--success-hover-color); transform: translateY(-2px); }
+
+.rejectb:hover:not([disabled]) { background-color: var(--danger-hover-color); transform: translateY(-2px); }
+
+.showb:hover:not([disabled]) { background-color: var(--info-hover-color); transform: translateY(-2px); }
+
+button:disabled {
+
+  background-color: #ccc;
+
+  cursor: not-allowed;
+
+  opacity: 0.6;
+
+}
+
+/* --- Popup Styling --- */
+
+.popup {
+
+  position: fixed;
+
+  z-index: 1000;
+
+  left: 0; top: 0;
+
+  width: 100%; height: 100%;
+
+  background-color: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+.popup-content {
+
+  position: relative;
+
+  background: #fff;
+
+  padding: 1rem;
+
+  border-radius: var(--border-radius);
+
+  max-width: 90%;
+
+  max-height: 90%;
+
+}
+
+.popup-content .close {
+
+  position: absolute;
+
+  top: -10px; right: -10px;
+
+  background: white;
+
+  border-radius: 50%;
+
+  width: 30px;
+
+  height: 30px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  cursor: pointer;
+
+  font-size: 1.5rem;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+
+}
+
+.popup-content img {
+
+  max-width: 100%;
+
+  max-height: 80vh; /* Limit image height */
+
+  display: block;
+
+}
+
+
+/* --- Animations --- */
+
+@keyframes fadeIn {
+
+  from { opacity: 0; transform: translateY(10px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 768px) {
+
+    .search-filter {
+
+        flex-direction: column;
+
+        align-items: stretch; /* Make children full-width */
+
+    }
+
+    .search-filter input,
+
+    .search-filter .status-filter {
+
+        width: 100%;
+
+    }
+
+    .loan-request-container {
+
+      /* On smaller screens, make the table scrollable */
+
+      overflow-x: auto;
+
+  }
+
+}
+.skeleton-row {
+  opacity: 0.7;
+}
+
+.skeleton-line {
+  height: 20px;
+  width: 95%;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  animation: shimmer 1.5s linear infinite;
+  background-image: linear-gradient(to right, #f0f0f0 0%, #e0e0e0 20%, #f0f0f0 40%, #f0f0f0 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+/* --- No Records --- */
+.no-records {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+}

@@ -1,0 +1,81 @@
+<app-adminnav></app-adminnav>
+<router-outlet></router-outlet>
+<main class="admin-dashboard">
+<header class="dashboard-header">
+<h1>Admin Dashboard</h1>
+<p>Welcome back! Manage loans, users, and review analytics all in one place.</p>
+</header>
+<section class="quick-actions">
+<a routerLink="/createloan" class="action-card">
+<div class="icon-container">➕</div>
+<h2>Create New Loan</h2>
+<p>Add a new loan product for users to apply for.</p>
+</a>
+<a routerLink="/requestedloan" class="action-card">
+<div class="icon-container">📂</div>
+<h2>Review Applications</h2>
+<p>View and process pending loan applications.</p>
+</a>
+<a routerLink="/adminviewfeedback" class="action-card">
+<div class="icon-container">👥</div>
+<h2>Review Feedbacks</h2>
+<p>Access and review feedback submitted by users.</p>
+</a>
+</section>
+<section class="metrics-grid">
+<div class="metric-card">
+<h3>Loans Applied</h3>
+<p class="counter" data-target="23">0</p>
+</div>
+<div class="metric-card">
+<h3>Total Users</h3>
+<p class="counter" data-target="12">0</p>
+</div>
+<div class="metric-card">
+<h3>User Feedbacks</h3>
+<p class="counter" data-target="20">0</p>
+</div>
+<div class="metric-card">
+<h3>Active Loans</h3>
+<p class="counter" data-target="18">0</p>
+</div>
+</section>
+<section class="data-grid">
+<div class="chart-card">
+<h2>Loan Approval Rate</h2>
+<app-bar-chart></app-bar-chart>
+</div>
+<div class="activity-card">
+    <h2>Recent Activity</h2>
+    
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="feedback-message">
+      <p>Loading activities...</p>
+    </div>
+  
+    <!-- Data State -->
+    <ul *ngIf="!isLoading && recentLogs.length > 0">
+      <li *ngFor="let log of recentLogs">
+        <div>
+          <span class="activity-user">{{ log.username }}</span> {{ log.action }}.
+        </div>
+        <span class="activity-time">{{ getTimeAgo(log.timestamp) }}</span>
+      </li>
+    </ul>
+  
+    <!-- No Data State -->
+    <div *ngIf="!isLoading && recentLogs.length === 0" class="feedback-message">
+      <p>No recent activity found.</p>
+    </div>
+  
+    <a routerLink="/adminlog" class="view-all-link">View All Logs →</a>
+  </div>
+  
+</section>
+</main>
+<footer class="footer">
+<p>
+ <img src="https://em-content.zobj.net/source/apple/81/ear-of-rice_1f33e.png" width="25px">
+</p>
+<p>&copy; 2025 Farm Financer. All rights reserved.</p>
+</footer>

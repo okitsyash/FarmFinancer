@@ -1,0 +1,351 @@
+/* Import a clean font from Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- CSS Variables for a Consistent Theme --- */
+
+:host {
+
+  --info-color: #007bff;     /* Blue for "Show Profile" button */
+
+  --info-hover-color: #0056b3;
+
+  --primary-color: #2a9d8f; /* Modern teal/green for accents */
+
+  --background-color: #f4f7f9;
+
+  --card-background: #ffffff;
+
+  --text-color: #333;
+
+  --text-light: #6c757d;
+
+  --header-background: #f8f9fa;
+
+  --border-color: #dee2e6;
+
+  --border-radius: 10px;
+
+  --box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+
+  --transition-speed: 0.2s ease;
+
+}
+
+/* --- Main Page and Container Styling --- */
+
+.image {
+
+  font-family: 'Poppins', sans-serif;
+
+  background-image: url("https://plus.unsplash.com/premium_photo-1667853260248-ff77e6f417bb?q=80&w=768&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+
+  background-size: cover;       /* Makes the image cover the entire screen */
+    background-position: center;  /* Centers the image */
+    background-repeat: no-repeat;
+
+  padding: 2rem;
+
+  min-height: 100vh;
+
+}
+
+.view-feedback {
+
+  background-color: var(--card-background);
+
+  padding: 2.5rem;
+
+  border-radius: var(--border-radius);
+
+  box-shadow: var(--box-shadow);
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  animation: fadeIn 0.8s ease-in-out;
+
+}
+
+/* --- Header and Underline Accent --- */
+
+.view-feedback h1 {
+
+  font-size: 2.2rem;
+
+  font-weight: 700;
+
+  color: #264653; /* Consistent header color */
+
+  text-align: center;
+
+  margin: 0;
+
+}
+
+.underline {
+
+  width: 80px;
+
+  height: 4px;
+
+  background-color: var(--primary-color);
+
+  margin: 0.5rem auto 2.5rem auto; /* Center the underline */
+
+  border-radius: 2px;
+
+}
+
+/* --- Modern Table Styling --- */
+
+.table-wrapper { /* Add this class to a div wrapping the table for best responsiveness */
+
+  overflow-x: auto;
+
+}
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+th, td {
+
+  padding: 1rem 1.2rem;
+
+  text-align: left;
+
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--border-color);
+
+}
+
+thead th {
+
+  background-color: var(--header-background);
+
+  font-weight: 600;
+
+  color: var(--text-light);
+
+  text-transform: uppercase;
+
+  font-size: 0.8rem;
+
+}
+
+tbody tr:hover {
+
+  background-color: #f5f5f5;
+
+}
+
+/* --- Action Button Styling --- */
+
+.show-button {
+
+  border: none;
+
+  padding: 0.6rem 1.2rem;
+
+  border-radius: var(--border-radius);
+
+  background-color: var(--info-color);
+
+  color: #fff;
+
+  font-weight: 600;
+
+  font-size: 0.9rem;
+
+  cursor: pointer;
+
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+
+}
+
+.show-button:hover {
+
+  background-color: var(--info-hover-color);
+
+  transform: translateY(-2px);
+
+}
+
+/* --- Modal (Popup) Styling --- */
+
+.modal {
+
+  position: fixed;
+
+  z-index: 1000;
+
+  left: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background-color: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  animation: fadeIn 0.3s ease;
+
+}
+
+.modal-content {
+
+  background-color: var(--card-background);
+
+  padding: 2rem;
+
+  border-radius: var(--border-radius);
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+  width: 90%;
+
+  max-width: 500px;
+
+  position: relative;
+
+  animation: slideIn 0.4s ease-out;
+
+}
+
+.modal-content h3 {
+
+  margin-top: 0;
+
+  color: #264653;
+
+  font-size: 1.5rem;
+
+  border-bottom: 1px solid var(--border-color);
+
+  padding-bottom: 0.5rem;
+
+  margin-bottom: 1rem;
+
+}
+
+.modal-content p {
+
+  margin: 0.8rem 0;
+
+  line-height: 1.6;
+
+  color: var(--text-color);
+
+}
+
+.modal-content p strong {
+
+  color: var(--text-light);
+
+  margin-right: 8px;
+
+}
+
+.close-btn {
+
+  position: absolute;
+
+  top: 15px;
+
+  right: 20px;
+
+  font-size: 2rem;
+
+  color: var(--text-light);
+
+  cursor: pointer;
+
+  transition: color var(--transition-speed);
+
+}
+
+.close-btn:hover {
+
+  color: var(--text-color);
+
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes fadeIn {
+
+  from { opacity: 0; }
+
+  to { opacity: 1; }
+
+}
+
+@keyframes slideIn {
+
+  from { transform: translateY(-30px); opacity: 0; }
+
+  to { transform: translateY(0); opacity: 1; }
+
+}
+
+/* --- Responsive Table --- */
+
+@media (max-width: 768px) {
+
+  .view-feedback {
+
+      /* On smaller screens, make the table scrollable */
+
+      overflow-x: auto;
+
+  }
+
+}
+
+.skeleton-row {
+  opacity: 0.7;
+}
+
+.skeleton-line {
+  height: 18px;
+  width: 90%;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  animation: shimmer 1.5s linear infinite;
+  background-image: linear-gradient(to right, #f0f0f0 0%, #e0e0e0 20%, #f0f0f0 40%, #f0f0f0 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+/* --- No Records Message --- */
+.no-records-cell {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+  font-style: italic;
+}
+ 

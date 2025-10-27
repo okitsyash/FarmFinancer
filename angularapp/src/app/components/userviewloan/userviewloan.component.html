@@ -1,0 +1,99 @@
+
+<!-- Add Font Awesome for icons to your index.html if you haven't already -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" /> -->
+<app-usernav></app-usernav>
+
+<main class="loan-products-page">
+  <div class="page-header">
+    <h1>Explore Our Loan Products</h1>
+    <p>Find the right financial solution to help your farm thrive.</p>
+  </div>
+
+  <!-- Search/Filter Bar -->
+  <div class="filter-container">
+    <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        placeholder="Search for a loan type (e.g., Crop, Equipment)"
+        [(ngModel)]="searchTerm"
+        (input)="filterLoans()"
+      />
+    </div>
+  </div>
+
+  <!-- Loading State: Skeleton Loader -->
+  <div *ngIf="isLoading" class="loans-grid skeleton-grid">
+    <!-- Create 6 placeholder cards -->
+    <div class="loan-card skeleton-card" *ngFor="let i of [1,2,3,4,5,6]">
+      <div class="card-header">
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line text"></div>
+      </div>
+      <div class="card-body">
+        <div class="loan-details-grid">
+          <div class="detail-item">
+             <div class="skeleton-line text-short"></div>
+             <div class="skeleton-line text"></div>
+          </div>
+           <div class="detail-item">
+             <div class="skeleton-line text-short"></div>
+             <div class="skeleton-line text"></div>
+          </div>
+           <div class="detail-item">
+             <div class="skeleton-line text-short"></div>
+             <div class="skeleton-line text"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="skeleton-line button"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data State (shown when not loading) -->
+  <div *ngIf="!isLoading">
+    <div class="loans-grid" *ngIf="filteredLoans.length > 0">
+      <!-- Your original *ngFor loop for actual loan cards -->
+      <div class="loan-card" *ngFor="let loan of filteredLoans; let i = index">
+        <div class="card-header">
+          <h2 class="loan-title">{{ loan.loanType }}</h2>
+          <p class="loan-description">{{ loan.description }}</p>
+        </div>
+        <div class="card-body">
+          <div class="loan-details-grid">
+            <div class="detail-item">
+              <span class="detail-label">Interest Rate</span>
+              <span class="detail-value rate">{{ loan.interestRate }}%</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Max Amount</span>
+              <span class="detail-value">₹ {{ loan.maximumAmount | number }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Tenure</span>
+              <span class="detail-value">{{ loan.repaymentTenure }} Months</span>
+            </div>
+          </div>
+          <div class="loan-extra-info">
+            <p><strong>Eligibility:</strong> {{ loan.eligibility }}</p>
+            <p><strong>Documents:</strong> {{ loan.documentsRequired }}</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-apply" (click)="applyForLoan(loan.loanId)">
+            Apply Now <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message to show if no loans match the search -->
+    <div *ngIf="filteredLoans.length === 0" class="no-results">
+      <i class="fas fa-exclamation-circle"></i>
+      <h3>No Loans Found</h3>
+      <p>We couldn't find any loans matching your search for "{{ searchTerm }}".</p>
+    </div>
+  </div>
+
